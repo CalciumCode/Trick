@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b080umq5eir6i" path="res://Scripts/Player/player.gd" id="1_nq6dv"]
 [ext_resource type="Script" uid="uid://lk0ynfj1k8av" path="res://Scripts/Game/scene.gd" id="1_nyg60"]
+[ext_resource type="Script" uid="uid://s6s8tpcfrpx8" path="res://Scenes/Game/maze_generation.gd" id="2_w0nae"]
 [ext_resource type="Script" uid="uid://bcj8emhi3ky7j" path="res://Scripts/Player/playerAnim.gd" id="3_43uyj"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_saluc"]
@@ -15,6 +16,11 @@ size = Vector2(16, 16)
 
 [node name="Node2D" type="Node2D" unique_id=78420880]
 script = ExtResource("1_nyg60")
+
+[node name="maze-generation" type="Node2D" parent="." unique_id=358525296]
+script = ExtResource("2_w0nae")
+
+[node name="maze" type="TileMapLayer" parent="." unique_id=1590064938]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=970333163]
 
