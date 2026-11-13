@@ -1,3 +1,39 @@
 [gd_scene format=3 uid="uid://bvc4ibfpr6y8t"]
 
+[ext_resource type="Script" uid="uid://b080umq5eir6i" path="res://Scripts/Player/player.gd" id="1_nq6dv"]
+[ext_resource type="Script" uid="uid://lk0ynfj1k8av" path="res://Scripts/Game/scene.gd" id="1_nyg60"]
+[ext_resource type="Script" uid="uid://bcj8emhi3ky7j" path="res://Scripts/Player/playerAnim.gd" id="3_43uyj"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_saluc"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wm7od"]
+size = Vector2(16, 16)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_52byb"]
+size = Vector2(16, 16)
+
 [node name="Node2D" type="Node2D" unique_id=78420880]
+script = ExtResource("1_nyg60")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=970333163]
+
+[node name="player" type="AnimatableBody2D" parent="." unique_id=405699038]
+script = ExtResource("1_nq6dv")
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1243983081]
+texture = SubResource("PlaceholderTexture2D_saluc")
+script = ExtResource("3_43uyj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1871339208]
+shape = SubResource("RectangleShape2D_wm7od")
+
+[node name="Enemy" type="AnimatableBody2D" parent="." unique_id=1124102515]
+position = Vector2(50, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy" unique_id=1519943296]
+texture = SubResource("PlaceholderTexture2D_52byb")
+script = ExtResource("3_43uyj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=944752011]
+shape = SubResource("RectangleShape2D_wm7od")
