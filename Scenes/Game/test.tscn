@@ -4,42 +4,106 @@
 [ext_resource type="Script" uid="uid://lk0ynfj1k8av" path="res://Scripts/Game/scene.gd" id="1_nyg60"]
 [ext_resource type="Script" uid="uid://s6s8tpcfrpx8" path="res://Scenes/Game/maze_generation.gd" id="2_w0nae"]
 [ext_resource type="Script" uid="uid://bcj8emhi3ky7j" path="res://Scripts/Player/playerAnim.gd" id="3_43uyj"]
+[ext_resource type="Script" uid="uid://dgpkhmt3q3rng" path="res://cstats.gd" id="4_4dsqa"]
+[ext_resource type="Texture2D" uid="uid://dm62jofdxmb71" path="res://Graphics/Actors/ashadow.png" id="6_3bfo1"]
+[ext_resource type="Texture2D" uid="uid://83jfcdplpnik" path="res://Graphics/Actors/Freshman/Freshie.png" id="6_uwina"]
+[ext_resource type="Texture2D" uid="uid://kkwvotqfqb88" path="res://Graphics/Actors/Seniors/Meanie.png" id="8_2vm46"]
+[ext_resource type="Texture2D" uid="uid://ctbjxheun48oa" path="res://Graphics/Level/cornmaze-Sheet.png" id="9_idyk8"]
+[ext_resource type="Script" uid="uid://c1e1wfv67u5df" path="res://Scripts/Enemy/enemy.gd" id="9_o7r8u"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_saluc"]
-size = Vector2(16, 16)
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_idyk8"]
+texture = ExtResource("9_idyk8")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_4b5uu"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+physics_layer_0/physics_material = ExtResource("2_iyqcj")
+sources/0 = SubResource("TileSetAtlasSource_idyk8")
+
+[sub_resource type="Resource" id="Resource_w0nae"]
+script = ExtResource("4_4dsqa")
+metadata/_custom_type_script = "uid://dgpkhmt3q3rng"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wm7od"]
-size = Vector2(16, 16)
+size = Vector2(32, 32)
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_52byb"]
-size = Vector2(16, 16)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4dsqa"]
+size = Vector2(32, 32)
 
-[node name="Node2D" type="Node2D" unique_id=78420880]
+[sub_resource type="CircleShape2D" id="CircleShape2D_4b5uu"]
+radius = 200.0
+
+[node name="Node2D" type="Node2D" unique_id=78420880 node_paths=PackedStringArray("player", "tileMap")]
+y_sort_enabled = true
 script = ExtResource("1_nyg60")
+player = NodePath("player")
+tileMap = NodePath("TileMapLayer")
 
+<<<<<<< HEAD
 [node name="maze-generation" type="Node2D" parent="." unique_id=358525296]
 script = ExtResource("2_w0nae")
 
 [node name="maze" type="TileMapLayer" parent="." unique_id=1590064938]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=970333163]
+=======
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2047270446]
+tile_set = SubResource("TileSet_4b5uu")
+
+[node name="Main Camera" type="Camera2D" parent="." unique_id=970333163 node_paths=PackedStringArray("currentTarget")]
+script = ExtResource("2_w0nae")
+currentTarget = NodePath("../player")
+toffset = Vector2(0, -25)
+>>>>>>> 2de1175 (MapGen)
 
 [node name="player" type="AnimatableBody2D" parent="." unique_id=405699038]
+physics_material_override = ExtResource("2_iyqcj")
+sync_to_physics = false
 script = ExtResource("1_nq6dv")
+stats = SubResource("Resource_w0nae")
+speed = 125.0
+acceleration = 800.0
+jumpforce = 150.0
+shoveSpd = 300.0
 
-[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1243983081]
-texture = SubResource("PlaceholderTexture2D_saluc")
+[node name="shadow" type="Sprite2D" parent="player" unique_id=1168317201]
+texture = ExtResource("6_3bfo1")
+offset = Vector2(0, 3)
+
+[node name="psprite" type="Sprite2D" parent="player" unique_id=1243983081 node_paths=PackedStringArray("player")]
+texture = ExtResource("6_uwina")
 script = ExtResource("3_43uyj")
+player = NodePath("..")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1871339208]
+[node name="col" type="CollisionShape2D" parent="player" unique_id=1871339208]
 shape = SubResource("RectangleShape2D_wm7od")
 
 [node name="Enemy" type="AnimatableBody2D" parent="." unique_id=1124102515]
 position = Vector2(50, 0)
+sync_to_physics = false
+script = ExtResource("9_o7r8u")
 
-[node name="Sprite2D" type="Sprite2D" parent="Enemy" unique_id=1519943296]
-texture = SubResource("PlaceholderTexture2D_52byb")
-script = ExtResource("3_43uyj")
+[node name="shadow" type="Sprite2D" parent="Enemy" unique_id=720167836]
+z_index = -1
+z_as_relative = false
+texture = ExtResource("6_3bfo1")
+offset = Vector2(0, 3)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=944752011]
-shape = SubResource("RectangleShape2D_wm7od")
+[node name="esprite" type="Sprite2D" parent="Enemy" unique_id=1519943296]
+z_as_relative = false
+y_sort_enabled = true
+texture = ExtResource("8_2vm46")
+
+[node name="col" type="CollisionShape2D" parent="Enemy" unique_id=944752011]
+shape = SubResource("RectangleShape2D_4dsqa")
+
+[node name="Area2D" type="Area2D" parent="Enemy" unique_id=3562689]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/Area2D" unique_id=41325293]
+shape = SubResource("CircleShape2D_4b5uu")
+
+[connection signal="ready" from="player" to="." method="_setUpPlayer"]

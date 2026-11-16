@@ -1,12 +1,24 @@
-extends Node2D
+class_name Sceme extends Node2D
 
-
+@export var player : Player
+@export var tileMap : TileMapLayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	GMap.generateMap()
+	_genTileMap()
+	player._setPosition(GMap.mapToPosition(GMap.startindicies), 0)	
+	player.state = "run"
+	print(GMap.startindicies)
+	print(GMap.map)
+	
+#func _setUpPlayer() -> void
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _genTileMap() -> void:
+	for r in range(0, GMap.gridheight):
+		for c in range(0, GMap.gridlength):
+			if GMap.map[r][c] == 0:
+				tileMap.set_cell(Vector2i(r, c), 0, Vector2i(0, 0))
+			else: 
+				tileMap.set_cell(Vector2i(r, c), 0, Vector2i(1, 0))
