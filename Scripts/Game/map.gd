@@ -1,15 +1,17 @@
 class_name GMap
 
 static var map : Array[Array]
-static var gridlength : int = 8
-static var gridheight : int = 8
-static var spacing = 2
+static var astarmap : AStarGrid2D
 
 static var startindicies : Vector2i
-static var scalefactor : int = 64
 
+static var gridlength : int = 16
+static var gridheight : int = 16
 static var roffset : int = 1
 static var coffset : int = 0
+static var spacing = 2
+static var scalefactor : int = 64
+
 # 0 - w
 # 1 - e
 # 2 - s
@@ -72,7 +74,7 @@ static func generateMap() -> void:
 			stack.pop_back()
 
 static func mapToPosition(indicies: Vector2i) -> Vector2:
-	return Vector2(indicies.y + .5 , indicies.x + .5) * scalefactor
+	return Vector2(indicies.y - .5, indicies.x - .5) * scalefactor
 	
 static func positionToMap(position: Vector2) -> Vector2i:
 	var c = int(position.x / scalefactor)

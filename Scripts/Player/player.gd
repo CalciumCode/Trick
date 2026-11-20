@@ -1,13 +1,5 @@
-class_name Player extends AnimatableBody2D
-
-var h : float = 0
-var hvel : float = 0
-var velocity = Vector2.ZERO
-var direction = Vector2.RIGHT
-var state = "idle"
-var grounded = true
-
-@export var stats : CStats
+class_name Player extends Actor
+@export var hurtbox : Area2D
 
 @export var speed : float = 75
 @export var acceleration : float = 400
@@ -23,9 +15,6 @@ var curshovetime : float = 0
 
 signal lost
 
-func _ready() -> void:
-	pass
-
 func _process(dt: float) -> void:
 	var inputVec = Input.get_vector("pLeft", "pRight", "pUp", "pDown")
 	match state:
@@ -38,10 +27,13 @@ func _process(dt: float) -> void:
 					_shove()
 			else:
 				_grav(dt)
-				if hvel < 0 and h <= 0:
-					grounded = true
-					hvel = 0
-					h = 0
+				if hvel < 0:
+					if Input.is_action_just_pressed("pJump"):
+						_footstool()
+					if h <= 0:
+						grounded = true
+						hvel = 0
+						h = 0
 		"shove":
 			curshovetime += dt
 			if curshovetime >= shoveT:
@@ -59,6 +51,19 @@ func _jump() -> void:
 	state = "run"
 	grounded = false
 	hvel += jumpforce
+
+func _footstool() -> void:
+	var hit = false
+
+	for i in hurtbox.get_overlapping_areas():
+		print(i)
+		if i is HurtBox:
+			if i.source.h + 32 > h and h > i.source.h + 16:
+				hit = true
+				i.source.stun(.5)
+	if hit:
+		hvel = 0
+		_jump()
 
 func _shove() -> void:
 	state = "shove"
@@ -89,11 +94,3 @@ func _movement(input: Vector2, dt: float) -> void:
 			velocity = velocity.move_toward(direction * speed, acceleration * dt)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, deceleration * dt)
-
-func _physicsMove(d: Vector2, dh: float):
-	h += dh
-	move_and_collide(d)
-
-func _setPosition(pos: Vector2, z: float) -> void:
-	global_position = pos
-	h = z

@@ -16,9 +16,13 @@ func _ready() -> void:
 
 
 func _genTileMap() -> void:
+	GMap.astarmap = AStarGrid2D.new()
+	GMap.astarmap.region = Rect2i(0, 0, GMap.gridlength, GMap.gridheight)
+	GMap.astarmap.update()
 	for r in range(0, GMap.gridheight):
 		for c in range(0, GMap.gridlength):
 			if GMap.map[r][c] == 0:
+				GMap.astarmap.set_point_solid(Vector2i(r, c))
 				tileMap.set_cell(Vector2i(r, c), 0, Vector2i(0, 0))
 			else: 
 				tileMap.set_cell(Vector2i(r, c), 0, Vector2i(1, 0))

@@ -1,0 +1,14 @@
+class_name Entity extends AnimatableBody2D
+
+var h : float = 0
+var hvel : float = 0
+var velocity = Vector2.ZERO
+var grounded = true
+
+func _physicsMove(d: Vector2, dh: float):
+	h += dh
+	move_and_collide(d)
+
+func _setPosition(pos: Vector2, z: float) -> void:
+	global_position = pos
+	h = z
