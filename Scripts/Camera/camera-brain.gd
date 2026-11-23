@@ -8,8 +8,8 @@ var outPosition = Vector2.ZERO
 func _process(dt: float) -> void:
 	if currentTarget != null:
 		targetPosition = currentTarget.global_position
-	_postProcessing(dt)
+	postProcessing(dt)
 	position = outPosition
 
-func _postProcessing(_dt: float) -> void:
+func postProcessing(_dt: float) -> void:
 	outPosition = targetPosition + toffset

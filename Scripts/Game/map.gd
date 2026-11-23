@@ -9,22 +9,21 @@ static var gridlength : int = 16
 static var gridheight : int = 16
 static var roffset : int = 1
 static var coffset : int = 0
-static var spacing = 2
+static var spacing = 5
 static var scalefactor : int = 64
 
 # 0 - w
 # 1 - e
 # 2 - s
 # 3 - 4c
-	
-#Should be DFS
+
 static func initMap() -> void:
 	for i in range(0, gridheight+1):
 		var l = Array()
 		l.resize(gridlength)
 		l.fill(0)
 		map.append(l)
-		
+
 static func generateMap() -> void:
 	initMap()
 	startindicies = Vector2i(range(roffset, gridheight, spacing).pick_random(), range(coffset, gridlength, spacing).pick_random())
@@ -32,7 +31,7 @@ static func generateMap() -> void:
 	var stack = Array()
 	stack.append(startindicies)
 	map[startindicies.x][startindicies.y] = 1
-	
+
 	while stack:
 		var cr = stack[-1].x
 		var cc = stack[-1].y
@@ -50,10 +49,10 @@ static func generateMap() -> void:
 			var rx = cr
 			var cx = cc
 			
-			print(1, rx, " ", cx)
+			#print(1, rx, " ", cx)
 			var dir = Vector2i.ZERO
-			print(n)
-			print(x)
+			#print(n)
+			#print(x)
 			match x:
 				"u":
 					dir = Vector2i(0,-1)
@@ -64,20 +63,20 @@ static func generateMap() -> void:
 				"l":
 					dir = Vector2i(-1, 0)
 			
-			for i in range(0, spacing + 1):
+			for i in range(1, spacing + 1):
 				rx = cr + dir.y * i
 				cx = cc + dir.x * i
-				map[rx][cx] = 1
-			print(rx, " ", cx)
+				map[rx][cx] = randi_range(1, 3)
+				
+			#print(rx, " ", cx)
 			stack.append(Vector2i(rx, cx))
 		else:
 			stack.pop_back()
 
 static func mapToPosition(indicies: Vector2i) -> Vector2:
-	return Vector2(indicies.y - .5, indicies.x - .5) * scalefactor
-	
+	return Vector2(.5 + indicies.y, .5 + indicies.x) * scalefactor
+
 static func positionToMap(position: Vector2) -> Vector2i:
 	var c = int(position.x / scalefactor)
 	var r = int(position.y / scalefactor)
 	return Vector2i(r, c)
-	

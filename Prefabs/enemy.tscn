@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bo7xjdtvua5oi"]
+
+[ext_resource type="Script" uid="uid://c1e1wfv67u5df" path="res://Scripts/Enemy/enemy.gd" id="1_nyjvj"]
+[ext_resource type="Texture2D" uid="uid://dm62jofdxmb71" path="res://Graphics/Actors/ashadow.png" id="2_4lsqg"]
+[ext_resource type="Script" uid="uid://dgpkhmt3q3rng" path="res://Scripts/cstats.gd" id="2_n7q57"]
+[ext_resource type="Texture2D" uid="uid://kkwvotqfqb88" path="res://Graphics/Actors/Seniors/Meanie.png" id="3_edavc"]
+[ext_resource type="Script" uid="uid://bcc0leuepk12h" path="res://Scripts/Game/hurtbox.gd" id="4_icab4"]
+[ext_resource type="PackedScene" uid="uid://d28lplec74y4t" path="res://Prefabs/hud.tscn" id="5_80imi"]
+[ext_resource type="Script" uid="uid://dvy4eplxrnarr" path="res://Scripts/entityAnim.gd" id="5_osttl"]
+
+[sub_resource type="Resource" id="Resource_wxwew"]
+resource_local_to_scene = true
+script = ExtResource("2_n7q57")
+candyCount = 2
+metadata/_custom_type_script = "uid://dgpkhmt3q3rng"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4b5uu"]
+size = Vector2(24, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4b5uu"]
+radius = 200.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uxl46"]
+size = Vector2(24, 6)
+
+[node name="enemy" type="AnimatableBody2D" unique_id=1434338812 node_paths=PackedStringArray("detection")]
+y_sort_enabled = true
+collision_layer = 2
+sync_to_physics = false
+script = ExtResource("1_nyjvj")
+detection = NodePath("detect")
+stats = SubResource("Resource_wxwew")
+
+[node name="shadow" type="Sprite2D" parent="." unique_id=1685992107]
+texture = ExtResource("2_4lsqg")
+offset = Vector2(0, 3)
+
+[node name="esprite" type="Sprite2D" parent="." unique_id=675128774 node_paths=PackedStringArray("e")]
+z_as_relative = false
+y_sort_enabled = true
+texture = ExtResource("3_edavc")
+script = ExtResource("5_osttl")
+e = NodePath("..")
+
+[node name="HUD" parent="esprite" unique_id=2118033764 node_paths=PackedStringArray("a") instance=ExtResource("5_80imi")]
+a = NodePath("../..")
+
+[node name="hb" type="Area2D" parent="." unique_id=945817871 node_paths=PackedStringArray("source")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_icab4")
+source = NodePath("..")
+
+[node name="s" type="CollisionShape2D" parent="hb" unique_id=1972428048]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_4b5uu")
+
+[node name="detect" type="Area2D" parent="." unique_id=1511149205]
+light_mask = 0
+visibility_layer = 0
+collision_layer = 0
+collision_mask = 2
+
+[node name="d" type="CollisionShape2D" parent="detect" unique_id=64933763]
+shape = SubResource("CircleShape2D_4b5uu")
+
+[node name="col" type="CollisionShape2D" parent="." unique_id=946088238]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_uxl46")
+
+[connection signal="body_entered" from="detect" to="." method="_on_detect_body_entered"]
+[connection signal="body_exited" from="detect" to="." method="_on_detect_body_exited"]

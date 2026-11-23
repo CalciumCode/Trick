@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://cydep0ig7j15i"]
+
+[sub_resource type="SystemFont" id="SystemFont_4b5uu"]
+
+[resource]
+default_font = SubResource("SystemFont_4b5uu")

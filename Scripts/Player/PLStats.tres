@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CStats" format=3 uid="uid://cqtctdduqw6if"]
+
+[ext_resource type="Script" uid="uid://dgpkhmt3q3rng" path="res://Scripts/cstats.gd" id="1_ptbdt"]
+
+[resource]
+script = ExtResource("1_ptbdt")
+shoveDam = 5
+metadata/_custom_type_script = "uid://dgpkhmt3q3rng"

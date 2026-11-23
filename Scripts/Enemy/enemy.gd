@@ -20,27 +20,26 @@ var curshovetime : float = 0
 func _ready() -> void:
 	pass # Replace with function body.
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(dt: float) -> void:
 	match state: 
 		"patrol":
 			velocity = Vector2.ZERO
 		"pursue":
-			_tracking()
-			_movement(dt)
+			tracking()
+			movement(dt)
 			
 #func _evalTarget() -> void:
 	
-	
-func _tracking() -> void: 
+func tracking() -> void: 
 	#var path = GMap.astarmap.get_point_path(GMap.positionToMap(position), target.global_position)
 	#direction = path[0] - position 
 	if target:
 		direction = target.global_position - position
 	
-func _movement(dt: float) -> void:
-	velocity = velocity.move_toward(direction * speed, acceleration * dt)
+func movement(dt: float) -> void:
+	#velocity = velocity.move_toward(direction * speed, acceleration * dt)
+	pass
 
 func _on_detect_body_entered(body: Node2D) -> void:
 	if body is Entity:

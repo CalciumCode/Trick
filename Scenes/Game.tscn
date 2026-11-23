@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://bvc4ibfpr6y8t"]
+
+[ext_resource type="Script" uid="uid://lk0ynfj1k8av" path="res://Scripts/Game/scene.gd" id="1_3so38"]
+[ext_resource type="Script" uid="uid://bk1sbhh3wf64r" path="res://Scripts/Camera/camera-brain.gd" id="2_3cx6b"]
+[ext_resource type="PhysicsMaterial" uid="uid://dy2vbeogv6qof" path="res://phys.tres" id="3_wxwew"]
+[ext_resource type="Texture2D" uid="uid://ctbjxheun48oa" path="res://Graphics/Level/cornmaze-Sheet.png" id="4_acvyw"]
+[ext_resource type="Script" uid="uid://c3hm8168ddhs" path="res://Scripts/UI/scorehud.gd" id="4_alh3a"]
+[ext_resource type="Resource" uid="uid://cqtctdduqw6if" path="res://Scripts/Player/PLStats.tres" id="4_wxwew"]
+[ext_resource type="Script" uid="uid://b080umq5eir6i" path="res://Scripts/Player/player.gd" id="5_alh3a"]
+[ext_resource type="Texture2D" uid="uid://dm62jofdxmb71" path="res://Graphics/Actors/ashadow.png" id="7_x3xnh"]
+[ext_resource type="Texture2D" uid="uid://83jfcdplpnik" path="res://Graphics/Actors/Freshman/Freshie.png" id="8_8r6kd"]
+[ext_resource type="Script" uid="uid://bcj8emhi3ky7j" path="res://Scripts/Player/playerAnim.gd" id="9_tfod6"]
+[ext_resource type="Script" uid="uid://bcc0leuepk12h" path="res://Scripts/Game/hurtbox.gd" id="10_rajel"]
+[ext_resource type="PackedScene" uid="uid://bo7xjdtvua5oi" path="res://Prefabs/enemy.tscn" id="11_vvhu1"]
+[ext_resource type="PackedScene" uid="uid://mc6j6g6kkgk" path="res://Prefabs/candy.tscn" id="12_lbihj"]
+[ext_resource type="PackedScene" uid="uid://d28lplec74y4t" path="res://Prefabs/hud.tscn" id="12_wxwew"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3cx6b"]
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_wm7od"]
+font_size = 12
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_acvyw"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iyqcj"]
+size = Vector2(24, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wm7od"]
+size = Vector2(24, 6)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_idyk8"]
+texture = ExtResource("4_acvyw")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_4b5uu"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+physics_layer_0/physics_material = ExtResource("3_wxwew")
+sources/0 = SubResource("TileSetAtlasSource_idyk8")
+
+[node name="Game" type="Node2D" unique_id=78420880 node_paths=PackedStringArray("player", "level", "tileMap")]
+y_sort_enabled = true
+script = ExtResource("1_3so38")
+player = NodePath("player")
+level = NodePath("level")
+tileMap = NodePath("level/TileMapLayer")
+candyAsset = ExtResource("12_lbihj")
+seniorAsset = ExtResource("11_vvhu1")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1003019191]
+
+[node name="HUD" type="Control" parent="CanvasLayer" unique_id=1749956132 node_paths=PackedStringArray("scoreT")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("4_alh3a")
+data = ExtResource("4_wxwew")
+scoreT = NodePath("Control/SLabel")
+
+[node name="Control" type="Control" parent="CanvasLayer/HUD" unique_id=401861228]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 16.0
+offset_right = 20.0
+offset_bottom = 56.0
+grow_horizontal = 2
+
+[node name="Score" type="Label" parent="CanvasLayer/HUD/Control" unique_id=1763121704]
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -37.5
+offset_right = 37.5
+offset_bottom = 18.0
+grow_horizontal = 2
+text = "Score:"
+label_settings = SubResource("LabelSettings_3cx6b")
+horizontal_alignment = 1
+
+[node name="SLabel" type="Label" parent="CanvasLayer/HUD/Control" unique_id=364998636]
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.5
+offset_top = -8.5
+offset_right = 37.5
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "0000"
+label_settings = SubResource("LabelSettings_wm7od")
+horizontal_alignment = 1
+
+[node name="Main Camera" type="Camera2D" parent="." unique_id=970333163 node_paths=PackedStringArray("currentTarget")]
+script = ExtResource("2_3cx6b")
+currentTarget = NodePath("../player")
+toffset = Vector2(0, -25)
+
+[node name="player" type="AnimatableBody2D" parent="." unique_id=405699038 node_paths=PackedStringArray("hurtbox")]
+collision_layer = 2
+physics_material_override = ExtResource("3_wxwew")
+sync_to_physics = false
+script = ExtResource("5_alh3a")
+hurtbox = NodePath("hb")
+speed = 150.0
+acceleration = 800.0
+jumpforce = 150.0
+shoveCol = SubResource("RectangleShape2D_acvyw")
+shoveSpd = 300.0
+shoveT = 0.5
+shoveHBT = 0.125
+stats = ExtResource("4_wxwew")
+
+[node name="shadow" type="Sprite2D" parent="player" unique_id=1168317201]
+texture = ExtResource("7_x3xnh")
+offset = Vector2(0, 3)
+
+[node name="psprite" type="Sprite2D" parent="player" unique_id=1243983081 node_paths=PackedStringArray("e")]
+texture = ExtResource("8_8r6kd")
+script = ExtResource("9_tfod6")
+e = NodePath("..")
+
+[node name="HUD" parent="player/psprite" unique_id=2118033764 node_paths=PackedStringArray("a") instance=ExtResource("12_wxwew")]
+a = NodePath("../..")
+
+[node name="hb" type="Area2D" parent="player" unique_id=1812393099 node_paths=PackedStringArray("source")]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("10_rajel")
+source = NodePath("..")
+
+[node name="s" type="CollisionShape2D" parent="player/hb" unique_id=1894275042]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_iyqcj")
+
+[node name="col" type="CollisionShape2D" parent="player" unique_id=1871339208]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_wm7od")
+
+[node name="level" type="Node2D" parent="." unique_id=1632055317]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="level" unique_id=2047270446]
+tile_set = SubResource("TileSet_4b5uu")
+
+[connection signal="ready" from="player" to="." method="_setUpPlayer"]

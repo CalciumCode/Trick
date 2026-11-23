@@ -1,13 +1,10 @@
-extends Sprite2D
-
-@export var player : Player
-
-func _process(_dt: float) -> void:
+class_name PlayerAnim extends EntityAnim
 	
-	if player.direction.x < -.1:
-		flip_h = true
-	elif player.direction.x > .1:
-		flip_h = false
+func sync() -> void:
+	if e is Player:
+		if e.direction.x < -.1:
+			flip_h = true
+		elif e.direction.x > .1:
+			flip_h = false
 		
-	position = Vector2(0, -player.h)
-	
+	position = Vector2(0, -e.h)

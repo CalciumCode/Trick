@@ -1,6 +1,6 @@
 class_name Player extends Actor
-@export var hurtbox : Area2D
 
+@export var hurtbox : Area2D
 @export var speed : float = 75
 @export var acceleration : float = 400
 @export var deceleration : float = 800
@@ -9,8 +9,11 @@ class_name Player extends Actor
 @export var weight : float= 400
 @export var weightF : float = 800
 
-@export var shoveSpd : float= 100
+@export var shoveCol : Shape2D
+@export var shoveSpd : float = 100
 @export var shoveT : float = .25
+@export var shoveHBT : float = .5
+
 var curshovetime : float = 0
 
 signal lost
@@ -19,17 +22,17 @@ func _process(dt: float) -> void:
 	var inputVec = Input.get_vector("pLeft", "pRight", "pUp", "pDown")
 	match state:
 		"run":
-			_movement(inputVec, dt)
+			movement(inputVec, dt)
 			if grounded == true:
 				if Input.is_action_just_pressed("pJump"):
-					_jump()
+					jump()
 				if Input.is_action_just_pressed("pDash"):
-					_shove()
+					shove()
 			else:
-				_grav(dt)
+				grav(dt)
 				if hvel < 0:
 					if Input.is_action_just_pressed("pJump"):
-						_footstool()
+						foot_stool()
 					if h <= 0:
 						grounded = true
 						hvel = 0
@@ -39,50 +42,49 @@ func _process(dt: float) -> void:
 			if curshovetime >= shoveT:
 				state = "run"
 			if Input.is_action_just_pressed("pJump"):
-					_jump()
+					jump()
 			velocity = velocity.move_toward(Vector2.ZERO, deceleration * dt)
 		"dead":
 			velocity = velocity.move_toward(Vector2.ZERO, deceleration * dt)
-			
-func _physics_process(dt: float) -> void:
-	_physicsMove(velocity * dt, hvel * dt)
 
-func _jump() -> void:
+func jump() -> void:
 	state = "run"
 	grounded = false
 	hvel += jumpforce
 
-func _footstool() -> void:
+func foot_stool() -> void:
 	var hit = false
-
 	for i in hurtbox.get_overlapping_areas():
-		print(i)
 		if i is HurtBox:
 			if i.source.h + 32 > h and h > i.source.h + 16:
 				hit = true
-				i.source.stun(.5)
+				stats.score += Scene.FootStollScr
+				i.source.stun(stats.JumpStun)
 	if hit:
 		hvel = 0
-		_jump()
+		jump()
 
-func _shove() -> void:
+func shove() -> void:
 	state = "shove"
 	curshovetime = 0
 	velocity = direction * shoveSpd
+	
+	var hb = HitBox.new(self, shoveCol, shoveHBT, stats.shoveDam, stats.shoveStun, stats.shoveKB)
+	add_child(hb)
 
-func _grav(dt: float) -> void:
+func grav(dt: float) -> void:
 	if hvel > 0:
 		hvel -= weight * dt
 	else:
 		hvel -= weightF * dt
 
-func _takeDamage(d: float) -> void:
+func lose_candy(d: int) -> void:
 	if stats.candyCount == 0:
 		lost.emit()
 		state = "loss"
 	stats.candyCount = max(0, stats.candyCount - d)
 
-func _movement(input: Vector2, dt: float) -> void:
+func movement(input: Vector2, dt: float) -> void:
 	if input.length_squared() > 0.1:
 		direction = input.normalized()
 		var dot = input.dot(velocity)

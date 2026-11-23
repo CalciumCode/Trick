@@ -5,10 +5,13 @@ var hvel : float = 0
 var velocity = Vector2.ZERO
 var grounded = true
 
-func _physicsMove(d: Vector2, dh: float):
+func _physics_process(dt: float) -> void:
+	physicsMove(velocity * dt, hvel * dt)
+	
+func physicsMove(d: Vector2, dh: float):
 	h += dh
 	move_and_collide(d)
 
-func _setPosition(pos: Vector2, z: float) -> void:
+func setPosition(pos: Vector2, z: float) -> void:
 	global_position = pos
 	h = z

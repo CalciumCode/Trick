@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://mc6j6g6kkgk"]
+
+[ext_resource type="Script" uid="uid://bhg6o27jyuaoy" path="res://Scripts/Game/candy.gd" id="1_2djhp"]
+[ext_resource type="Texture2D" uid="uid://ctwrlgtld1qbu" path="res://Graphics/Assets/candy.png" id="2_qq600"]
+[ext_resource type="Script" uid="uid://dvy4eplxrnarr" path="res://Scripts/entityAnim.gd" id="3_cqbfx"]
+[ext_resource type="Texture2D" uid="uid://bs2cw5r3gg0u" path="res://Graphics/Assets/cshadow.png" id="3_drmg0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m5wms"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e6t5s"]
+size = Vector2(24, 24)
+
+[node name="candy" type="AnimatableBody2D" unique_id=1887345203]
+collision_layer = 2
+sync_to_physics = false
+script = ExtResource("1_2djhp")
+drag = 200
+weight = 400.0
+
+[node name="csprite" type="Sprite2D" parent="." unique_id=1219561092 node_paths=PackedStringArray("e")]
+texture = ExtResource("2_qq600")
+script = ExtResource("3_cqbfx")
+e = NodePath("..")
+
+[node name="cshadow" type="Sprite2D" parent="." unique_id=672397495]
+texture = ExtResource("3_drmg0")
+
+[node name="col" type="CollisionShape2D" parent="." unique_id=1955126407]
+shape = SubResource("RectangleShape2D_m5wms")
+
+[node name="hb" type="Area2D" parent="." unique_id=1139905885]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hb" unique_id=1489501399]
+shape = SubResource("RectangleShape2D_e6t5s")
+
+[connection signal="area_entered" from="hb" to="." method="_on_hb_area_entered"]

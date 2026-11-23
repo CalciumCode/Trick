@@ -17,6 +17,7 @@ func _init(s: Entity, shp: Shape2D, t: float, d : int, stn : float, k : float) -
 	
 func  _ready() -> void:
 	monitorable = false
+	collision_mask = 2
 	if time > 0:
 		var t = Timer.new()
 		add_child(t)
@@ -24,7 +25,8 @@ func  _ready() -> void:
 		t.start(time)
 	var cols = CollisionShape2D.new()
 	cols.shape = shape
-	area_entered.connect(_attack)
+	add_child(cols)
+	area_entered.connect(attack)
 	
-func _attack(other: Area2D) -> void:
-	if other is HurtBox: other.takeDamage(self)
+func attack(other: Area2D) -> void:
+	if other is HurtBox and other.source != source: other.take_damage(self)

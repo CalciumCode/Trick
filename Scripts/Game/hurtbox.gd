@@ -2,9 +2,8 @@ class_name HurtBox extends Area2D
 
 @export var source: Actor
 
-func takeDamage(box: HitBox) -> void:
-	source.loseCandy(box.damage)
-	source.stun(box.s)
-	var disp = box.position - source.position
-	source.velocity += disp * box.kb
-	pass
+func take_damage(box: HitBox) -> void:
+	source.lose_candy(box.damage)
+	source.stun(box.stun)
+	source.velocity += (box.position - source.position).normalized() * box.kb
+	print("ouch")
