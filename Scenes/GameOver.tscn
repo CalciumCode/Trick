@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://dqg1teq0nam45"]
 
+[ext_resource type="Script" uid="uid://c3hm8168ddhs" path="res://Scripts/UI/scorehud.gd" id="1_ktc4i"]
 [ext_resource type="Theme" uid="uid://cydep0ig7j15i" path="res://Graphics/theme.tres" id="1_m5628"]
+[ext_resource type="Resource" uid="uid://cqtctdduqw6if" path="res://Scripts/Player/PLStats.tres" id="2_uib17"]
+[ext_resource type="PackedScene" uid="uid://ojeej4geoqox" path="res://Prefabs/transiton.tscn" id="4_uib17"]
 
 [sub_resource type="Animation" id="Animation_k52d1"]
 resource_name = "Intro"
-length = 4.0
+length = 3.8333351999239995
 step = 0.016666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -29,6 +32,20 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(0.29730177, 1),
 "update": 0,
 "values": [Vector2(118, 200), Vector2(118, 110)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("transiton")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(3.8333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["fade_out_b", "res://Scenes/StartScreen.tscn"],
+"method": &"transition"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_ktc4i"]
@@ -68,16 +85,26 @@ _data = {
 font_size = 12
 font_color = Color(0.6378432, 0.6378432, 0.63784313, 1)
 
-[node name="GameOver" type="Control" unique_id=195670549]
+[sub_resource type="LabelSettings" id="LabelSettings_wm7od"]
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_rdiyk"]
+font_size = 8
+
+[node name="GameOver" type="Control" unique_id=195670549 node_paths=PackedStringArray("scoreT")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ktc4i")
+data = ExtResource("2_uib17")
+scoreT = NodePath("TA/Label2")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=362162669]
 libraries/ = SubResource("AnimationLibrary_uib17")
+autoplay = &"Intro"
 
 [node name="Panel" type="Panel" parent="." unique_id=977051731]
 layout_mode = 1
@@ -114,10 +141,33 @@ anchor_bottom = 0.5
 offset_left = -42.0
 offset_top = 9.0
 offset_right = 42.0
-offset_bottom = 32.00009
+offset_bottom = 32.00003
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_m5628")
 text = "TRY AGAIN"
 label_settings = SubResource("LabelSettings_tu6u6")
 horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="TA" unique_id=478637867]
+layout_mode = 0
+offset_left = -8.0
+offset_top = 15.0
+offset_right = 32.0
+offset_bottom = 38.0
+text = "Score:"
+label_settings = SubResource("LabelSettings_wm7od")
+
+[node name="Label2" type="Label" parent="TA" unique_id=492000936]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 17.0
+offset_right = 59.0
+offset_bottom = 40.0
+label_settings = SubResource("LabelSettings_rdiyk")
+
+[node name="transiton" parent="." unique_id=407389846 instance=ExtResource("4_uib17")]
+layout_mode = 0
+anchors_preset = 0
+
+[editable path="transiton"]

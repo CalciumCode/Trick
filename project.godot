@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Trick"
-run/main_scene="uid://bvc4ibfpr6y8t"
+run/main_scene="uid://bw5aht0kprpps"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

@@ -77,6 +77,24 @@ func _process(dt: float) -> void:
 				state = "patrol"
 				cstate = "NA"
 				return
+				
+			var b : bool = true
+			if curshovetime > 0:
+				curshovetime -= dt
+				b = false
+
+			if ct > 0:
+				ct -= dt
+			elif b:
+				cstate = cstates[Scene.rng.rand_weighted(cweights[cstates.find(cstate)])]
+				if cstate == "shove":
+					shove()
+				target = get_closest_target()
+				if not is_instance_valid(target):
+					state = "pursue"
+					return
+				ct = tick
+			
 			combatLogic(dt)
 		"dead":
 			if stunTime > 0:
@@ -99,7 +117,7 @@ func rwalkNext() -> void:
 		if len(choices) > 1:
 			choices.erase(prevCell)
 		nextCell = choices.pick_random()
-	nextCellPos = GMap.mapToPosition(nextCell)
+		nextCellPos = GMap.mapToPosition(nextCell)
 	
 func evaluate_targCell() -> void:
 	if not potentialTs:
@@ -206,21 +224,6 @@ func get_closest_target() -> Entity:
 	return closest
 
 func combatLogic(dt: float) -> void:
-	var b : bool = true
-	if curshovetime > 0:
-		curshovetime -= dt
-		b = false
-		
-	if ct > 0:
-		ct -= dt
-	elif b:
-		cstate = cstates[Scene.rng.rand_weighted(cweights[cstates.find(cstate)])]
-		print("tick")
-		print(cstate)
-		if cstate == "shove":
-			shove()
-		ct = tick
-
 	match cstate:
 		"shove":
 			velocity = velocity.move_toward(Vector2.ZERO, deceleration * dt)

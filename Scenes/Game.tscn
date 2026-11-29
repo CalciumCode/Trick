@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://c3hm8168ddhs" path="res://Scripts/UI/scorehud.gd" id="4_alh3a"]
 [ext_resource type="Resource" uid="uid://cqtctdduqw6if" path="res://Scripts/Player/PLStats.tres" id="4_wxwew"]
 [ext_resource type="Script" uid="uid://b080umq5eir6i" path="res://Scripts/Player/player.gd" id="5_alh3a"]
+[ext_resource type="PackedScene" uid="uid://ojeej4geoqox" path="res://Prefabs/transiton.tscn" id="6_acvyw"]
 [ext_resource type="Texture2D" uid="uid://dm62jofdxmb71" path="res://Graphics/Actors/ashadow.png" id="7_x3xnh"]
 [ext_resource type="Texture2D" uid="uid://83jfcdplpnik" path="res://Graphics/Actors/Freshman/Freshie.png" id="8_8r6kd"]
 [ext_resource type="Script" uid="uid://bcj8emhi3ky7j" path="res://Scripts/Player/playerAnim.gd" id="9_tfod6"]
@@ -43,7 +44,7 @@ physics_layer_0/collision_layer = 1
 physics_layer_0/physics_material = ExtResource("3_wxwew")
 sources/0 = SubResource("TileSetAtlasSource_idyk8")
 
-[node name="Game" type="Node2D" unique_id=78420880 node_paths=PackedStringArray("player", "level", "tileMap")]
+[node name="Game" type="Node2D" unique_id=78420880 node_paths=PackedStringArray("player", "level", "tileMap", "t")]
 y_sort_enabled = true
 script = ExtResource("1_3so38")
 player = NodePath("player")
@@ -51,6 +52,9 @@ level = NodePath("level")
 tileMap = NodePath("level/TileMapLayer")
 candyAsset = ExtResource("12_lbihj")
 seniorAsset = ExtResource("11_vvhu1")
+t = NodePath("CanvasLayer/transiton")
+GOScene = "res://Scenes/GameOver.tscn"
+WScene = "res://Scenes/Win.tscn"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1003019191]
 
@@ -108,6 +112,8 @@ grow_vertical = 2
 text = "0000"
 label_settings = SubResource("LabelSettings_wm7od")
 horizontal_alignment = 1
+
+[node name="transiton" parent="CanvasLayer" unique_id=407389846 instance=ExtResource("6_acvyw")]
 
 [node name="Main Camera" type="Camera2D" parent="." unique_id=970333163 node_paths=PackedStringArray("currentTarget")]
 script = ExtResource("2_3cx6b")

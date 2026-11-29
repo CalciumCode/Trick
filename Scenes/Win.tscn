@@ -1,5 +1,68 @@
 [gd_scene format=3 uid="uid://dp8nmilhymxks"]
 
+[ext_resource type="Theme" uid="uid://cydep0ig7j15i" path="res://Graphics/theme.tres" id="1_3vusp"]
+[ext_resource type="Script" uid="uid://ba2ow50jcnfeh" path="res://Scripts/UI/results.gd" id="2_8acr0"]
+[ext_resource type="Texture2D" uid="uid://ctwrlgtld1qbu" path="res://Graphics/Assets/candy.png" id="2_jo0u0"]
+[ext_resource type="Resource" uid="uid://cqtctdduqw6if" path="res://Scripts/Player/PLStats.tres" id="3_ac5ay"]
+[ext_resource type="PackedScene" uid="uid://ojeej4geoqox" path="res://Prefabs/transiton.tscn" id="5_ac5ay"]
+
+[sub_resource type="Animation" id="Animation_ov476"]
+resource_name = "Intro"
+length = 6.000003646257892
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("W:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.0000002),
+"transitions": PackedFloat32Array(0.1767766, 0.29730192),
+"update": 0,
+"values": [Vector2(114, -100), Vector2(114, 78.5)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("transiton")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["fade_out_w", "res://Scenes/StartScreen.tscn"],
+"method": &"transition"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_2vnvq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("W:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(114, 78.5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6wuka"]
+_data = {
+&"Intro": SubResource("Animation_ov476"),
+&"RESET": SubResource("Animation_2vnvq")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_wqdp0"]
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_8acr0"]
+font_size = 8
+
 [node name="Win" type="Control" unique_id=423242437]
 layout_mode = 3
 anchors_preset = 15
@@ -8,6 +71,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=799549547]
+libraries/ = SubResource("AnimationLibrary_6wuka")
+autoplay = &"Intro"
+
 [node name="Panel" type="Panel" parent="." unique_id=607911655]
 layout_mode = 1
 anchors_preset = 15
@@ -15,3 +82,61 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="W" type="Label" parent="." unique_id=1453873723 node_paths=PackedStringArray("scoreT", "candyT")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -11.5
+offset_right = 46.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_3vusp")
+text = "You Win!"
+horizontal_alignment = 1
+script = ExtResource("2_8acr0")
+data = ExtResource("3_ac5ay")
+scoreT = NodePath("Label2")
+candyT = NodePath("Label3")
+
+[node name="Label" type="Label" parent="W" unique_id=1283152435]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 18.5
+offset_right = 51.0
+offset_bottom = 41.5
+text = "Score:"
+label_settings = SubResource("LabelSettings_wqdp0")
+
+[node name="Label2" type="Label" parent="W" unique_id=586748318]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 19.5
+offset_right = 78.0
+offset_bottom = 42.5
+label_settings = SubResource("LabelSettings_8acr0")
+
+[node name="TextureRect" type="TextureRect" parent="W" unique_id=1164511683]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 32.5
+offset_right = 27.0
+offset_bottom = 48.5
+texture = ExtResource("2_jo0u0")
+
+[node name="Label3" type="Label" parent="W" unique_id=1010255214]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 35.5
+offset_right = 73.0
+offset_bottom = 58.5
+label_settings = SubResource("LabelSettings_8acr0")
+
+[node name="transiton" parent="." unique_id=407389846 instance=ExtResource("5_ac5ay")]
+layout_mode = 0
+anchors_preset = 0

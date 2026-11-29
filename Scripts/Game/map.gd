@@ -14,6 +14,12 @@ static var scalefactor : int = 64
 static var cPerCell : int = 4
 static var cSpread : int = 16
 
+static var cweights : Array = [
+	[0, 0, 0, 0],
+	[0, .6875, .0625, .25],
+	[0, .375, 0, .625],
+	[0, .5, .125, .375],
+]
 # 0 - w
 # 1 - e
 # 2 - s
@@ -33,7 +39,7 @@ static func generateMap() -> void:
 	var stack = Array()
 	stack.append(startindicies)
 	map[startindicies.x][startindicies.y] = 1
-
+	var lc = 1
 	while stack:
 		var cr = stack[-1].x
 		var cc = stack[-1].y
@@ -68,7 +74,8 @@ static func generateMap() -> void:
 			for i in range(1, spacing + 1):
 				rx = cr + dir.y * i
 				cx = cc + dir.x * i
-				map[rx][cx] = randi_range(1, 3)
+				lc = Scene.rng.rand_weighted(cweights[lc])
+				map[rx][cx] = lc
 				
 			#print(rx, " ", cx)
 			stack.append(Vector2i(rx, cx))

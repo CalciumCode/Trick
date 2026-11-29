@@ -1,7 +1,7 @@
 class_name Scene extends Node2D
 
+var state = "play"
 static var instance : Scene
-
 static var FootStollScr : int = 50
 static var ShoveScr : int = 100
 static var CandyScr : int = 15
@@ -13,6 +13,9 @@ static var rng : RandomNumberGenerator = RandomNumberGenerator.new()
 @export var tileMap : TileMapLayer
 @export var candyAsset : PackedScene
 @export var seniorAsset : PackedScene
+@export var t : Transition
+@export var GOScene : String
+@export var WScene : String
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -24,8 +27,17 @@ func _ready() -> void:
 	player.setPosition(GMap.mapToPosition(GMap.startindicies), 0)
 	player.state = "run"
 	
+	player.lost.connect(game_over)
 	#print(GMap.startindicies)
 	#print(GMap.map[GMap.startindicies.x][GMap.startindicies.y])
+
+func _process(_dt: float) -> void:
+	var p = GMap.positionToMap(player.position)
+	match state:
+		"play":
+			if p.x < 0 or p.x >= GMap.gridheight or p.y < 0 or p.y >= GMap.gridlength:
+				win()
+	
 
 func _genTileMap() -> void:
 	astarM = AStarGrid2D.new()
@@ -53,3 +65,12 @@ func _genTileMap() -> void:
 							var cd = candyAsset.instantiate()
 							cd.position = GMap.mapToPosition(Vector2i(r,c)) + dir * GMap.cSpread
 							level.add_child(cd)
+
+func win() -> void:
+	state = "win"
+	t.transition("fade_out_w", WScene)
+	
+func game_over() -> void:
+	state = "loss"
+	t.transition("fade_out_b", GOScene)
+	

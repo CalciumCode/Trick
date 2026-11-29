@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bw5aht0kprpps"]
 
 [ext_resource type="Theme" uid="uid://cydep0ig7j15i" path="res://Graphics/theme.tres" id="1_ko4ly"]
+[ext_resource type="PackedScene" uid="uid://ojeej4geoqox" path="res://Prefabs/transiton.tscn" id="2_0on6r"]
 
 [node name="StartScreen" type="Control" unique_id=218681701]
 layout_mode = 3
@@ -37,3 +38,11 @@ offset_bottom = 149.63503
 size_flags_horizontal = 4
 theme = ExtResource("1_ko4ly")
 text = "START"
+
+[node name="transiton" parent="." unique_id=407389846 instance=ExtResource("2_0on6r")]
+layout_mode = 0
+anchors_preset = 0
+
+[connection signal="pressed" from="Button" to="transiton" method="transition" binds= ["fade_out_w", "res://Scenes/Game.tscn"]]
+
+[editable path="transiton"]
