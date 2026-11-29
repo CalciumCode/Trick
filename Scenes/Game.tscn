@@ -120,7 +120,7 @@ physics_material_override = ExtResource("3_wxwew")
 sync_to_physics = false
 script = ExtResource("5_alh3a")
 hurtbox = NodePath("hb")
-speed = 150.0
+speed = 140.0
 acceleration = 800.0
 jumpforce = 150.0
 shoveCol = SubResource("RectangleShape2D_acvyw")
@@ -130,18 +130,24 @@ shoveHBT = 0.125
 stats = ExtResource("4_wxwew")
 
 [node name="shadow" type="Sprite2D" parent="player" unique_id=1168317201]
+position = Vector2(0, -16)
 texture = ExtResource("7_x3xnh")
 offset = Vector2(0, 3)
 
 [node name="psprite" type="Sprite2D" parent="player" unique_id=1243983081 node_paths=PackedStringArray("e")]
 texture = ExtResource("8_8r6kd")
+offset = Vector2(0, -16)
 script = ExtResource("9_tfod6")
 e = NodePath("..")
 
 [node name="HUD" parent="player/psprite" unique_id=2118033764 node_paths=PackedStringArray("a") instance=ExtResource("12_wxwew")]
+offset_top = -80.0
+offset_bottom = -65.0
 a = NodePath("../..")
+metadata/_edit_use_anchors_ = true
 
 [node name="hb" type="Area2D" parent="player" unique_id=1812393099 node_paths=PackedStringArray("source")]
+position = Vector2(0, -16)
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("10_rajel")
@@ -152,10 +158,10 @@ position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_iyqcj")
 
 [node name="col" type="CollisionShape2D" parent="player" unique_id=1871339208]
-position = Vector2(0, 16)
 shape = SubResource("RectangleShape2D_wm7od")
 
 [node name="level" type="Node2D" parent="." unique_id=1632055317]
+y_sort_enabled = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="level" unique_id=2047270446]
 tile_set = SubResource("TileSet_4b5uu")

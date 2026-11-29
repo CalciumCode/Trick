@@ -4,5 +4,6 @@
 
 [resource]
 script = ExtResource("1_ptbdt")
-shoveDam = 5
+shoveKB = 185.0
+JumpStun = 1.0
 metadata/_custom_type_script = "uid://dgpkhmt3q3rng"

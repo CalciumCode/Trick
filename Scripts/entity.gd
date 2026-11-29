@@ -7,10 +7,12 @@ var grounded = true
 
 func _physics_process(dt: float) -> void:
 	physicsMove(velocity * dt, hvel * dt)
-	
+
 func physicsMove(d: Vector2, dh: float):
 	h += dh
-	move_and_collide(d)
+	var kb = move_and_collide(d)
+	if kb:
+		velocity = velocity.slide(kb.get_normal())
 
 func setPosition(pos: Vector2, z: float) -> void:
 	global_position = pos

@@ -1,7 +1,6 @@
 class_name GMap
 
 static var map : Array[Array]
-static var astarmap : AStarGrid2D
 
 static var startindicies : Vector2i
 
@@ -9,8 +8,11 @@ static var gridlength : int = 16
 static var gridheight : int = 16
 static var roffset : int = 1
 static var coffset : int = 0
-static var spacing = 5
+static var spacing = 2
 static var scalefactor : int = 64
+
+static var cPerCell : int = 4
+static var cSpread : int = 16
 
 # 0 - w
 # 1 - e
@@ -80,3 +82,19 @@ static func positionToMap(position: Vector2) -> Vector2i:
 	var c = int(position.x / scalefactor)
 	var r = int(position.y / scalefactor)
 	return Vector2i(r, c)
+
+static func get_neighbors(indicies: Vector2i) -> Array[Vector2i]:
+	var out : Array[Vector2i] 
+	if indicies.y > 0 and map[indicies.x][indicies.y - 1] != 0:
+		out.append(Vector2i(indicies.x, indicies.y - 1))
+		
+	if indicies.y < gridlength - 1 and map[indicies.x][indicies.y + 1] != 0:
+		out.append(Vector2i(indicies.x, indicies.y + 1))
+		
+	if indicies.x > 0 and map[indicies.x - 1][indicies.y] != 0:
+		out.append(Vector2i(indicies.x - 1, indicies.y))
+		
+	if indicies.x < gridheight - 1 and map[indicies.x + 1][indicies.y] != 0:
+		out.append(Vector2i(indicies.x + 1, indicies.y))
+		
+	return out

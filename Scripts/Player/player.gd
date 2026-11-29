@@ -4,6 +4,7 @@ class_name Player extends Actor
 @export var speed : float = 75
 @export var acceleration : float = 400
 @export var deceleration : float = 800
+@export var stunDecel: float = 400
 
 @export var jumpforce : float= 5
 @export var weight : float= 400
@@ -20,7 +21,22 @@ signal lost
 
 func _process(dt: float) -> void:
 	var inputVec = Input.get_vector("pLeft", "pRight", "pUp", "pDown")
+	if iframes > 0:
+		iframes -= dt
 	match state:
+		"stun":
+			if stunTime > 0:
+				stunTime -= dt
+			elif velocity.length_squared() < minStunSpd:
+				state = "run"
+			if not grounded:
+				grav(dt)
+				if hvel < 0 and h <= 0:
+					grounded = true
+					hvel = 0
+					h = 0
+			else:
+				velocity = velocity.move_toward(Vector2.ZERO, stunDecel * dt)
 		"run":
 			movement(inputVec, dt)
 			if grounded == true:
@@ -46,7 +62,6 @@ func _process(dt: float) -> void:
 			velocity = velocity.move_toward(Vector2.ZERO, deceleration * dt)
 		"dead":
 			velocity = velocity.move_toward(Vector2.ZERO, deceleration * dt)
-
 func jump() -> void:
 	state = "run"
 	grounded = false
@@ -59,7 +74,7 @@ func foot_stool() -> void:
 			if i.source.h + 32 > h and h > i.source.h + 16:
 				hit = true
 				stats.score += Scene.FootStollScr
-				i.source.stun(stats.JumpStun)
+				i.take_damageNH(0, stats.JumpStun, stats.JumpI)
 	if hit:
 		hvel = 0
 		jump()
@@ -69,8 +84,12 @@ func shove() -> void:
 	curshovetime = 0
 	velocity = direction * shoveSpd
 	
-	var hb = HitBox.new(self, shoveCol, shoveHBT, stats.shoveDam, stats.shoveStun, stats.shoveKB)
+	var hb = HitBox.new(self, shoveCol, shoveHBT, stats.shoveDam, stats.shoveStun, stats.shoveKB, stats.shoveI)
+	hb.hit.connect(successful_shove)
 	add_child(hb)
+
+func successful_shove():
+	stats.score += Scene.ShoveScr
 
 func grav(dt: float) -> void:
 	if hvel > 0:
@@ -79,10 +98,11 @@ func grav(dt: float) -> void:
 		hvel -= weightF * dt
 
 func lose_candy(d: int) -> void:
+	
 	if stats.candyCount == 0:
 		lost.emit()
-		state = "loss"
-	stats.candyCount = max(0, stats.candyCount - d)
+		state = "dead"
+	super.lose_candy(d)
 
 func movement(input: Vector2, dt: float) -> void:
 	if input.length_squared() > 0.1:
